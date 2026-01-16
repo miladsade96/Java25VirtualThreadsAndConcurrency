@@ -8,14 +8,13 @@ public class Task {
     private static final Logger logger = Logger.getLogger(String.valueOf(Task.class));
 
     public static void ioIntensive(int i) {
-        logger.info(() -> "Starting I/O task for: " + i);
+        System.out.println(("Starting I/O task for: " + Thread.currentThread().getName() + " | i: " + i));
         try {
             Thread.sleep(Duration.ofSeconds(10));
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
-        logger.info(() -> "Ending I/O task for: " + i);
-
+        System.out.println(("Ending I/O task for: " + Thread.currentThread().getName() + " | i: " + i));
     }
 
 }
