@@ -11,6 +11,6 @@ public class Main {
     }
 
     static void main() {
-        logger.info("Hello JDK 25");
+        logger.info("Java 25 Virtual Threads and Concurrency");
     }
 }
