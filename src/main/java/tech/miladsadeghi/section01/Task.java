@@ -10,7 +10,7 @@ public class Task {
     public static void ioIntensive(int i) {
         System.out.println(("Starting I/O task for: " + Thread.currentThread().getName() + " | i: " + i));
         try {
-            Thread.sleep(Duration.ofSeconds(10));
+            Thread.sleep(Duration.ofSeconds(60));
         } catch (InterruptedException e) {
             throw new RuntimeException(e);
         }
