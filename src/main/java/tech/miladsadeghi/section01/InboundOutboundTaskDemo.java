@@ -1,5 +1,7 @@
 package main.java.tech.miladsadeghi.section01;
 
+import java.util.concurrent.CountDownLatch;
+
 public class InboundOutboundTaskDemo {
 
     private static final int MAX_PLATFORM_THREADS = 10;
@@ -8,8 +10,8 @@ public class InboundOutboundTaskDemo {
         throw new IllegalStateException("Permission Denied!");
     }
 
-    static void main() {
-        platformThreadDemo3();
+    static void main() throws InterruptedException {
+        platformThreadDemo4();
     }
 
     private static void platformThreadDemo1() {
@@ -36,5 +38,19 @@ public class InboundOutboundTaskDemo {
             Thread thread = builder.unstarted(() -> Task.ioIntensive(j));
             thread.start();
         }
+    }
+
+    private static void platformThreadDemo4() throws InterruptedException {
+        CountDownLatch latch = new CountDownLatch(MAX_PLATFORM_THREADS);
+        Thread.Builder.OfPlatform builder = Thread.ofPlatform().daemon().name("DaemonThLatch", 1);
+        for (int i = 0; i < MAX_PLATFORM_THREADS; i++) {
+            int j = i;
+            Thread thread = builder.unstarted(() -> {
+                Task.ioIntensive(j);
+                latch.countDown();
+            });
+            thread.start();
+        }
+        latch.await();
     }
 }
