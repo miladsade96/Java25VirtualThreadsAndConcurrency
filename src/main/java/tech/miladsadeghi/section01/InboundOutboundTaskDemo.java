@@ -9,7 +9,7 @@ public class InboundOutboundTaskDemo {
     }
 
     static void main() {
-        platformThreadDemo2();
+        platformThreadDemo3();
     }
 
     private static void platformThreadDemo1() {
@@ -22,6 +22,15 @@ public class InboundOutboundTaskDemo {
 
     private static void platformThreadDemo2() {
         Thread.Builder.OfPlatform builder = Thread.ofPlatform().name("Th", 1);
+        for (int i = 0; i < MAX_PLATFORM_THREADS; i++) {
+            int j = i;
+            Thread thread = builder.unstarted(() -> Task.ioIntensive(j));
+            thread.start();
+        }
+    }
+
+    private static void platformThreadDemo3() {
+        Thread.Builder.OfPlatform builder = Thread.ofPlatform().daemon().name("DaemonTh", 1);
         for (int i = 0; i < MAX_PLATFORM_THREADS; i++) {
             int j = i;
             Thread thread = builder.unstarted(() -> Task.ioIntensive(j));
