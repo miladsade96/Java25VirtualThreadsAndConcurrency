@@ -1,5 +1,9 @@
 package main.java.tech.miladsadeghi.section02;
 
+import main.java.tech.miladsadeghi.utils.CommonUtils;
+
+import java.time.Duration;
+
 public class StackTraceDemo {
 
     private StackTraceDemo() {
@@ -7,7 +11,8 @@ public class StackTraceDemo {
     }
 
     static void main() {
-        demo(Thread.ofPlatform());
+        demo(Thread.ofVirtual());
+        CommonUtils.sleep(Duration.ofSeconds(3));
     }
 
     private static void demo(Thread.Builder builder) {
