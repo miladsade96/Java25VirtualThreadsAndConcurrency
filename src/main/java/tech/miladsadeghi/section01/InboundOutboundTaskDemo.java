@@ -5,7 +5,7 @@ import java.util.concurrent.CountDownLatch;
 public class InboundOutboundTaskDemo {
 
     private static final int MAX_PLATFORM_THREADS = 10;
-    private static final int MAX_VIRTUAL_THREADS = 1_000_000;
+    private static final int MAX_VIRTUAL_THREADS = 20;
 
     private InboundOutboundTaskDemo() {
         throw new IllegalStateException("Permission Denied!");
