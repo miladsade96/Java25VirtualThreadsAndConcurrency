@@ -16,7 +16,8 @@ public class Task {
         try {
             method1(i);
         } catch (Exception e) {
-            System.out.println("Error for " + i);
+//            System.out.println("Error for " + i + " --- " + e);
+            throw e;
         }
 
         System.out.println("Ending task " + i);
