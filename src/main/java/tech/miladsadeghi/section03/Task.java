@@ -7,6 +7,7 @@ public class Task {
     }
 
     public static long findFib(long input) {
+        System.out.println("Input is: " + input);
         if (input < 2) return input;
         return findFib(input - 1) + findFib(input - 2);
     }
